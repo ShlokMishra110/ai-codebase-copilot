@@ -1,0 +1,6 @@
+streamlit
+gitpython
+langchain
+faiss-cpu
+ollama
+tqdm
