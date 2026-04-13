@@ -1,13 +1,18 @@
-from langchain_ollama import OllamaLLM
+from langchain_community.llms import Ollama
+
+llm = Ollama(model="llama3")
+
 
 def summarize_repo(docs):
-    text = "\n".join(docs[:20])
-
-    llm = OllamaLLM(model="llama3")
+    context = "\n".join([doc.page_content for doc in docs[:20]])
 
     prompt = f"""
-    Summarize this codebase:
-    {text}
-    """
+Summarize this repository:
+- Purpose
+- Tech stack
+- Main components
 
+Code:
+{context}
+"""
     return llm.invoke(prompt)

@@ -1,6 +1,5 @@
 streamlit
 gitpython
 langchain
+langchain-community
 faiss-cpu
-ollama
-tqdm

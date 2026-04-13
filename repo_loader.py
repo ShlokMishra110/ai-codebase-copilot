@@ -1,21 +1,38 @@
 import os
 from git import Repo
+from langchain_core.documents import Document
 
-def clone_repo(repo_url, path="repo"):
-    if os.path.exists(path):
-        return path
-    Repo.clone_from(repo_url, path)
-    return path
+
+def clone_repo(repo_url):
+    repo_path = "repo"
+
+    if os.path.exists(repo_path):
+        return repo_path
+
+    Repo.clone_from(repo_url, repo_path)
+    return repo_path
 
 
 def load_files(repo_path):
-    code_files = []
+    docs = []
+    allowed_extensions = [".py", ".js", ".java", ".cpp", ".ts"]
+
     for root, _, files in os.walk(repo_path):
         for file in files:
-            if file.endswith((".py", ".js", ".java", ".cpp", ".txt", ".md")):
+            if any(file.endswith(ext) for ext in allowed_extensions):
+                path = os.path.join(root, file)
+
                 try:
-                    with open(os.path.join(root, file), "r", encoding="utf-8") as f:
-                        code_files.append(f.read())
+                    with open(path, "r", encoding="utf-8") as f:
+                        content = f.read()
+
+                    docs.append(
+                        Document(
+                            page_content=content,
+                            metadata={"source": path}
+                        )
+                    )
                 except:
-                    pass
-    return code_files
+                    continue
+
+    return docs
